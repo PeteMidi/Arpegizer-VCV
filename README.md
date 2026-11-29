@@ -26,7 +26,7 @@ Arpegizer is distributed through the [VCV Rack Library](https://library.vcvrack.
 
 ## Support
 
-Questions, bug reports and suggestions: [info@petemidi.de](mailto:info@petemidi.de) or open an [issue](../../issues) in this repository.
+Questions, bug reports and suggestions: [info@petemidi.com](mailto:info@petemidi.com) or open an [issue](../../issues) in this repository.
 
 ---
 
