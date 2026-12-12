@@ -107,7 +107,7 @@ On each clock step, the module reads the wave at the current LFO phase and maps 
 
 Waves are loaded from **`res/waveforms/waves.csv`** inside the plugin package. If the file is missing or invalid, built-in fallback waves are used (**RAMP UP**, **RAMP DOWN**, **TRIANGLE**, **SINE**, **RECT**).
 
-**Included waves (v2.0.0):** RAMP UP, RAMP DOWN, TRIANGLE, SINE, RECT, RollerCoaster, Nervous, Swell, Ripple, SemiRand-01…03, DUpDown-01…02, Noisy, Arpache-237, Arpache-238.
+**Included waves (v2.0.0):** RAMP UP, RAMP DOWN, TRIANGLE, SINE, RECT, RollerCoaster, Nervous, Swell, Ripple, SemiRand-01…03, DUpDown-01…02, Noisy, Arpache-01, Arpache-02.
 
 The LFO interpolates **linearly** between sample points over one **CYCLE**.
 
