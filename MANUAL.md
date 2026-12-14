@@ -8,7 +8,7 @@
 
 **Arpegizer** is a versatile arpeggiator for VCV Rack made for live performance. According to the basic functionality of an arpeggiator, you play or hold one or more notes (MIDI keyboard or polyphonic **1 V/Oct + Gate**), and Arpegizer picks **one note at a time** from that pool (chord) on each clock step. You can extend the pool by adding octaves, similar to classical arpeggiators. But with Arpegizer you have more options: you can add upper and lower octaves separately, and you can specify upper and lower limits of the note range. 
 
-The most important difference as compared to classical arpeggiators is, that unlike the usual up/down/order patterns, note selection in Arpegizer is driven by an **LFO wavetable**: a repeating shape maps the actual LFO amplitude to an index into the current chord. Changing the wave, cycle length, phase, or scale reshapes the pattern without switching to a separate “arp mode.” While playing, you can modify/distort the waveform or use the LFO amplitude to affect also note length and/or velocity.
+The most important difference as compared to classical arpeggiators is that, unlike the usual up/down/order patterns, note selection in Arpegizer is driven by an **LFO wavetable**: a repeating shape maps the actual LFO amplitude to an index into the current chord. Changing the wave, cycle length, phase, or scale reshapes the pattern without switching to a separate “arp mode.” While playing, you can modify/distort the waveform or use the LFO amplitude to also affect note length and/or velocity.
 
 ### Key features
 
@@ -17,7 +17,7 @@ The most important difference as compared to classical arpeggiators is, that unl
 - **Chord-aware indexing** — octave expansion (OCT DN / OCT UP) widens the note pool; the LFO always scans the specified note range (RNG LO / RNG HI).
 - **MIDI and CV input** — use either a MIDI device (logo button) or poly **V/Oct + Gate**; when both CV ports are patched, CV takes priority over MIDI note input. Output is monophonic, one note and gate at a time, suited to a single voice or MIDI/CV voice chain. 
 - **Swing and clock sync** — internal BPM clock with musical divisions, or an external clock input. For internal clock, you can adjust a swing factor.
-- **Randomization** - Random can be gradually added in terms of a phase jitter, which varies the LFO position.
+- **Randomization** — random can be gradually added as a phase jitter, which varies the LFO position.
 
 ---
 
@@ -39,9 +39,9 @@ The most important difference as compared to classical arpeggiators is, that unl
 |--------|------|-------------|
 | **BPM** | Knob | Internal tempo (30–300 BPM). Used when the **CLOCK** jack is **not** patched. |
 | **CLOCK** | Knob | Step division relative to the beat: **1/1**, **1/2**, **1/2D**, **1/4**, **1/4D**, **1/4T**, **1/8**, **1/8D**, **1/8T**, **1/16** (default), **1/16D**, **1/16T**, **1/32**. |
-| **MIDI** | Button | Opens the MIDI input menu (device and channel). Default channel: **1**. |
+| **MIDI** | Button | Opens the MIDI input menu (device and channel). Default channel: **All channels**. |
 | **SWING** | Knob | Swing amount (0–100%). Delays **odd** steps only; works with the internal clock grid for 1/8, 1/16 and 1/32. |
-| **REPEAT** | Switch | **On** (green): gate on every step. **Off**: gate only when the selected note **changes** (legato-style retrigger suppression). **Right-click** (macOS: Cmd-click): **Retrigger at phase 0** (default on) — forces a gate at LFO cycle start / after RESET so beat 1 is not dropped when REPEAT is off. |
+| **REPEAT** | Switch | **On** (green): gate on every step. **Off**: gate only when the selected step index **changes** (suppresses retriggering on repeated steps, creating rests when GATE < 1). **Right-click** (macOS: Ctrl-click): **Retrigger at phase 0** (default on) — forces a gate at LFO cycle start / after RESET so beat 1 is not dropped when REPEAT is off. |
 
 ### Row 2 — Range, Octaves, Latch
 
@@ -64,7 +64,7 @@ A small scope shows the **current wavetable** (cyan) and the **phase position** 
 | Control | Type | Description |
 |--------|------|-------------|
 | **WAVE** | Knob | Select wavetable (waves are loaded from `res/waveforms/waves.csv`). |
-| **CYCLE** | Knob | LFO period in **beats** (display shows effective length; default ≈ 4 beats). **Right-click** for **Quantize to clock** (default on: cycle snaps to whole step counts) and **Snap to grid** (integer beats 1–16). |
+| **CYCLE** | Knob | LFO period in **beats** (display shows effective length; range 1–128, default 4 beats). **Right-click** for **Quantize to clock** (default on: cycle snaps to whole step counts) and **Snap to grid** (integer beats 1–16). |
 | **PHASE** | Knob | Start phase offset (0…1) added to the LFO position. |
 | **RAND** | Knob | Random phase jitter per step (0 = off). |
 | **SCALE** | Knob | Scales the range of LFO amplitude values. Combined with **SCL MOD** below, which sets the origin of the scaling. |
@@ -85,7 +85,7 @@ On each clock step, the module reads the wave at the current LFO phase and maps 
 
 | Control | Type | Description |
 |--------|------|-------------|
-| **CLOCK** | Input | External clock (**gate/trigger**, ≥ 1 V). When patched, **BPM** is ignored; step length follows incoming pulses. |
+| **CLOCK** | Input | External clock (**gate/trigger**, ≥ 1 V). When patched, **BPM** and **SWING** are ignored and step length follows incoming pulses; the **CLOCK** knob still sets the beat-per-step ratio used to scale **CYCLE** length. |
 | **RESET** | Input | Full transport reset: step counter, swing grid and LFO phase → 0. Use for measure sync (e.g. drum sequencer 1/1). |
 | **LFO RST** | Input | LFO phase only (via phase offset). Clock/swing raster keeps running without a break. |
 | **LFO RST** | Button | Same as **LFO RST** input. |
@@ -137,7 +137,7 @@ SINE,0.500000,0.703368,...,0.500000
 - **All waves must share the same length** — every row must have the same number of value columns. If lengths differ (or a value is outside 0…1 / not a number), the file is rejected and the built-in set is loaded instead.
 - **16 samples is a sweet spot** — enough detail for useful shapes, and **fully editable via MIDI CC** (see below): one CC per sample.
 - Keep one wave name + values per line; no blank columns in the middle of a row.
-- After editing the CSV, reload / reinstall the plugin package so Rack picks up the new file. Runtime MIDI CC edits do **not** rewrite the CSV.
+- After editing `res/waveforms/waves.csv` in the installed plugin folder, restart Rack (or add a new module instance) so the changes are loaded. Runtime MIDI CC edits do **not** rewrite the CSV.
 
 ### MIDI CC wave edit
 
@@ -150,15 +150,15 @@ You can reshape the **currently selected** wave live from a MIDI controller (e.g
 
 Only the first **16** samples are reachable this way. With a 16-point CSV that covers the whole wave; with longer tables, samples beyond index 15 stay as loaded from the file.
 
-CC edits are **runtime-only** (lost on reload unless you recreate them). They are independent of note input: if **V/OCT** and **GATE** inputs are patched, chords come from CV while MIDI CCs can still edit the wave on the same (or another) MIDI device.
+CC edits are **runtime-only** (lost on reload unless you recreate them). They are independent of note input: if **V/OCT** and **GATE** inputs are patched, chords come from CV while MIDI CCs can still edit the wave via the MIDI device selected with the **MIDI** button.
 
 ---
 
 ## Tips
 
 - **Musical phrases**: With **KEY RST** ON each new chord starts the wave from a defined phase; leave it off for continuous motion across chord changes.
-- **Polymetric patterns**: since **CYCLE** and **CLOCK** can be chosen independently, odd ratios can result in interesting ever changing patterns. 
-- **Smooth motion**: with **SINE** or **TRIANGLE** waves, a suitable **CYCLE** length that meets your chord size and low **RAND** values you can approximate classical up/down patterns while adding subtle variations.
+- **Polymetric patterns**: Since **CYCLE** and **CLOCK** can be chosen independently, odd ratios can result in interesting ever-changing patterns.
+- **Smooth motion**: With **SINE** or **TRIANGLE** waves, a suitable **CYCLE** length that meets your chord size and low **RAND** values you can approximate classical up/down patterns while adding subtle variations.
 - **External sync**: Drive **CLOCK** from a master clock module or a dedicated step sequencer for flexible trigger patterns; use **RESET** to align with song start.
 - **Rhythm with rests**: Turn **REPEAT** off to avoid retriggering when the LFO lands on the same index twice in a row. The resulting rests can create interesting rhythmic patterns!
 
@@ -169,7 +169,3 @@ CC edits are **runtime-only** (lost on reload unless you recreate them). They ar
 **Arpegizer** by **Pete** / **Pete Midi**.
 
 For updates and support, see the plugin listing in the VCV Library.
-
----
-
-*This manual is a draft for the Arpegizer-Module documentation repository. Suggestions and corrections welcome.*
