@@ -22,18 +22,9 @@ See the **[User Manual](MANUAL.md)** for all controls, wavetable format and tips
 
 ## Installation
 
-**VCV Rack Library (recommended):** Arpegizer is available in the [VCV Rack Library](https://library.vcvrack.com/). Subscribe to the plugin there and Rack installs it automatically.
+Install **Arpegizer** from the [VCV Rack Library](https://library.vcvrack.com/): subscribe to the plugin there and VCV Rack 2 installs and updates it automatically.
 
-**Manual download:** Download the file for your platform from the **[latest release](https://github.com/PeteMidi/Arpegizer-VCV/releases/latest)**:
-
-| Platform | File |
-|----------|------|
-| macOS, Apple Silicon (M1 and later) | `PeteMidi-Arpegizer-2.0.0-mac-arm64.vcvplugin` |
-| macOS, Intel | `PeteMidi-Arpegizer-2.0.0-mac-x64.vcvplugin` |
-| Windows (64 bit) | `PeteMidi-Arpegizer-2.0.0-win-x64.vcvplugin` |
-| Linux (64 bit) | `PeteMidi-Arpegizer-2.0.0-lin-x64.vcvplugin` |
-
-Then in Rack choose **Help → Open user folder**, copy the file into the `plugins-<platform>` folder (for example `plugins-mac-arm64`) and restart Rack. Rack unpacks the file by itself. Requires VCV Rack 2.
+Alternatively, you can compile the plugin yourself as described below.
 
 ## Building from source
 
